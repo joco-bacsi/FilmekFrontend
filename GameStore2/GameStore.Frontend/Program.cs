@@ -5,8 +5,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
-builder.Services.AddSingleton<GamesClient>();
-builder.Services.AddSingleton<GenresClient>();
+builder.Services.AddSingleton<FilmekClient>();
+builder.Services.AddSingleton<FilmekCastClient>();
+builder.Services.AddSingleton<SzineszClient>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

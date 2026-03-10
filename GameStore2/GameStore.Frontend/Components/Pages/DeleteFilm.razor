@@ -1,10 +1,12 @@
 @inject FilmekClient Client
+@using GameStore.Frontend.Models
+@inject GameStore.Frontend.Models.FilmekSummary Game
 @inject NavigationManager NavigationManager
 @rendermode InteractiveServer
 
 <h3>DeleteGame</h3>
 
-<div class="modal fade" id="@GetModalId()" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="@GetModalId(i!)" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
@@ -24,22 +26,22 @@
 
 @code{
     [Parameter]
-    public FilmekSummary? Game {get; set;}
+    public FilmekSummary? i {get; set;}
 
     private string title = string.Empty;
 
     protected override void OnParametersSet()
     {
-        title = $"Delete {Game?.Name}";
+        title = $"Delete {i?.Cim}";
     }
 
-    public static string GetModalId(GameSummary? game){
-        ArgumentNullException.ThrowIfNull(game);
-        return $"deleteModal-{game.Id}";
+    public static string GetModalId(FilmekSummary game){
+        return $"delete-modal-{game.Id}";
     }
+    
 
     private async Task ConfirmAsync(){
-        await Client.DeleteGameAsync(Game!.Id);
+        await Client.DeleteGameAsync(i!.Id);
         NavigationManager.Refresh();
     }
 }

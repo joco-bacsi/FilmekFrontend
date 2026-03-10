@@ -65,3 +65,4 @@ Z:\frontend\GameStore2\GameStore.Frontend\obj\Debug\net9.0\refint\GameStore.Fron
 Z:\frontend\GameStore2\GameStore.Frontend\obj\Debug\net9.0\GameStore.Frontend.pdb
 Z:\frontend\GameStore2\GameStore.Frontend\obj\Debug\net9.0\GameStore.Frontend.genruntimeconfig.cache
 Z:\frontend\GameStore2\GameStore.Frontend\obj\Debug\net9.0\ref\GameStore.Frontend.dll
+z:\frontend\GameStore2\GameStore.Frontend\obj\Debug\net9.0\GameStore.Frontend.sourcelink.json

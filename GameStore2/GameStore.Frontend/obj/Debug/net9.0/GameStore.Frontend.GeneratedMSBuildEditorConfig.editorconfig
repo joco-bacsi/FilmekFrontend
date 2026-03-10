@@ -28,12 +28,12 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTmF2TWVudS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[Z:/frontend/GameStore2/GameStore.Frontend/Components/Pages/DeleteGame.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xEZWxldGVHYW1lLnJhem9y
+[Z:/frontend/GameStore2/GameStore.Frontend/Components/Pages/DeleteFilm.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xEZWxldGVGaWxtLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[Z:/frontend/GameStore2/GameStore.Frontend/Components/Pages/EditGame.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFZGl0R2FtZS5yYXpvcg==
+[Z:/frontend/GameStore2/GameStore.Frontend/Components/Pages/EditFilm.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFZGl0RmlsbS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
 [Z:/frontend/GameStore2/GameStore.Frontend/Components/Pages/Error.razor]
@@ -50,6 +50,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [Z:/frontend/GameStore2/GameStore.Frontend/Components/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xfSW1wb3J0cy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[Z:/frontend/GameStore2/GameStore.Frontend/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
 [Z:/frontend/GameStore2/GameStore.Frontend/Components/Layout/MainLayout.razor]

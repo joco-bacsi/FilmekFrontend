@@ -1,0 +1,127 @@
+﻿@page "/editgame"
+@page "/editgame/{Id:int}"
+@inject NavigationManager NavigationManager
+@inject FilmekClient FilmekClient
+@inject FilmekCastClient FilmekCastClient
+@inject SzineszClient SzineszClient
+
+@using GameStore.Frontend.Clients
+@using Microsoft.VisualBasic
+
+<PageTitle>@title</PageTitle> 
+<h3>@title</h3>
+ @if (film is null)
+{
+      <p><em>Loading...</em></p>
+}
+else
+{      
+    <div class="row">
+    <div class="col-md-4">
+    <EditForm Model="@film" FormName="editFilm" OnValidSubmit="HandleSubmitAsync">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <div class="mb-3">
+        <label for="name" class="form-label">Name:</label>
+        <InputText id="name" class="form-control" @bind-Value="film.Cim" />
+        <ValidationMessage For="() => film.Cim" />
+    </div> 
+    <div class="mb-3">
+        <label for="genre" class="form-label">Genre:</label>
+        <InputText id="genre" class="form-control" @bind-Value="film.Mufaj" />
+        <ValidationMessage For="() => film.Mufaj" />  
+    </div>  
+    <div class="mb-3">
+        <label for="releaseDate" class="form-label">Release Date:</label>
+        <InputDate id="releaseDate" class="form-control" @bind-Value="film.MegjelenesiDatum" />
+    </div> 
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a role="button" class="btn btn-secondary" href="/">Cancel</a>  
+</EditForm>
+</div>
+</div>
+}
+
+@code {
+    [Parameter]
+    public int? Id { get; set; }
+    [SupplyParameterFromForm]
+    private FilmekDetails? film { get; set; }
+    private string title = string.Empty;
+    
+
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (film is not null)
+        {
+            return;
+        }
+
+        if (Id is not null)
+        {
+            var filmSummary = await FilmekClient.GetFilmekAsync(Id.Value);
+            film = new FilmekDetails
+            {
+                Id = filmSummary.Id,
+                Cim = filmSummary.Cim,
+                Mufaj = filmSummary.Mufaj,
+                MegjelenesiDatum = filmSummary.MegjelenesiDatum,
+                Rendezo = filmSummary.Rendezo,
+                Nyelv = filmSummary.Nyelv,
+                Hossz = DateTime.Now,
+                ImDbErtekeles = 0,
+                SajatErtekeles = 0
+            };
+            title = $"Edit {film?.Id}";
+        }
+        else
+        {
+            film = new()
+            {
+                Rendezo = string.Empty,
+                Cim = string.Empty,
+                Mufaj = string.Empty,
+                Hossz = DateTime.Now,
+                Nyelv = string.Empty,
+                MegjelenesiDatum = DateTime.Now,
+                ImDbErtekeles = 0,
+                SajatErtekeles = 0
+            };
+            title = "New Film";
+        }
+    }
+    
+
+    private async Task HandleSubmitAsync()
+    {
+        ArgumentNullException.ThrowIfNull(film);
+
+        if (Id is not null)
+        {
+            await FilmekClient.UpdateFilmekAsync(new FilmekSummary 
+            { 
+                Id = film.Id,
+                Cim = film.Cim,
+                Mufaj = film.Mufaj,
+                MegjelenesiDatum = film.MegjelenesiDatum,
+                Rendezo = film.Rendezo,
+                Nyelv = film.Nyelv
+            });
+        }
+        else
+        {
+            await FilmekClient.AddFilmekAsync(new FilmekSummary 
+            { 
+                Id = film.Id,
+                Cim = film.Cim,
+                Mufaj = film.Mufaj,
+                MegjelenesiDatum = film.MegjelenesiDatum,
+                Rendezo = film.Rendezo,
+                Nyelv = film.Nyelv
+            });
+        }
+
+        NavigationManager.NavigateTo("/");
+    }   
+}
